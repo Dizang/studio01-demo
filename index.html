@@ -120,24 +120,19 @@
     src: url(assets/bsc-800-italic.woff2) format('woff2');
   }
 </style>
-<script>
-      (function () {
-        // The entrance is part of the demo, not a stage trick: it runs on every cold
-        // load and there is no URL that skips it. It used to honour `?open=` and
-        // `#store`, which meant a previewed or shared link dropped a client straight
-        // onto the hero with the door never shown.
-        // `variant=` is a Shopify system param (markets / preview bar) and must not
-        // count as a way through either.
-        document.documentElement.classList.add('alley-locked');
-      })();
-    </script><link href="assets/ds.css" rel="stylesheet">
+
+
+
+    <link href="assets/ds.css" rel="stylesheet">
     <link href="assets/app.css" rel="stylesheet">
+    <link href="assets/rw.css" rel="stylesheet">
     <style>
       /* tiled noise beats a full-viewport turbulence filter on paint cost */
       body::after { background-image: url(assets/noise.jpg); background-size: 128px 128px; }
     </style>
 
     <script src="assets/app.js" defer></script>
+    <script src="assets/rw.js" defer></script>
   </head>
 
   <body>
@@ -166,175 +161,155 @@
 
 
     <main id="MainContent" tabindex="-1">
-      <section class="hero" id="top" aria-labelledby="hero-title-hero">
-  <p class="hero-ghost" aria-hidden="true" data-depth data-depth-strength="34px">STUDIO 01</p>
-
-  <div class="hero-copy" data-depth data-depth-strength="30px"><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Clothing · Drop 001</p><h1 id="hero-title-hero"><p>STUDIO 01.<br><em>Coming soon.</em></p></h1><p class="hero-intro">A heavyweight crewneck in three colourways. The first Studio 01 piece.</p><a class="button button-dark" href="#collection">
-        See the colourways <span aria-hidden="true">↓</span>
-      </a><p class="hero-note">A clothing label. Selected cities only for now.</p></div>
-
-  <figure class="hero-photo photo-slot has-teaser" data-tilt data-depth data-depth-strength="-52px"><img class="teaser-media" src="assets/garment-purple.webp" alt="Heavyweight crewneck — coming soon" loading="eager" width="940" height="1670"></figure><div class="hero-index" aria-hidden="true">01 — 03</div></section>
-
-
-
-<section class="collection section-wrap" id="collection" aria-labelledby="collection-title-deck">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">The first piece <span class="eyebrow-rule" aria-hidden="true"></span></p>
-      <h2 id="collection-title-deck"><p>Three colourways.<br><em>One attitude.</em></p></h2>
-    </div><p class="section-side-note">Purple, red, black. Selected cities at launch.</p></div><div class="slider" data-slider>
-        <div class="slider-viewport" data-slider-viewport role="group" aria-roledescription="carousel" aria-label="Collection preview">
-          <ul class="slider-track" data-slider-track><li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-                <article class="teaser-card" data-reveal style="--glow: #7c3aed; --base: #1b0b2a;">
-                  <p class="teaser-kicker">Coming soon</p><img class="teaser-body" src="assets/body-purple.jpg" alt="The Crewneck — Purple heavyweight crewneck — coming soon" width="940" height="996" loading="eager"><div class="teaser-meta">
-                    <h3>The Crewneck — Purple</h3>
-                    <p class="teaser-line">Sweaters available soon</p>
-                    <a class="teaser-cta" href="#notify">Get notified <span aria-hidden="true">→</span></a>
-                  </div>
-                </article>
-              </li><li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-                <article class="teaser-card" data-reveal style="--glow: #c8322a; --base: #2a0a0a;">
-                  <p class="teaser-kicker">Coming soon</p><img class="teaser-body" src="assets/body-red.jpg" alt="The Crewneck — Red heavyweight crewneck — coming soon" width="940" height="996" loading="eager"><div class="teaser-meta">
-                    <h3>The Crewneck — Red</h3>
-                    <p class="teaser-line">Sweaters available soon</p>
-                    <a class="teaser-cta" href="#notify">Get notified <span aria-hidden="true">→</span></a>
-                  </div>
-                </article>
-              </li><li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-                <article class="teaser-card" data-reveal style="--glow: #9a9a9a; --base: #0e0e12;">
-                  <p class="teaser-kicker">Coming soon</p><img class="teaser-body" src="assets/body-black.jpg" alt="The Crewneck — Black heavyweight crewneck — coming soon" width="940" height="996" loading="eager"><div class="teaser-meta">
-                    <h3>The Crewneck — Black</h3>
-                    <p class="teaser-line">Sweaters available soon</p>
-                    <a class="teaser-cta" href="#notify">Get notified <span aria-hidden="true">→</span></a>
-                  </div>
-                </article>
-              </li></ul>
+      <section class="rw-hero" aria-labelledby="rw-hero-title-hero">
+  <div class="rw-wrap">
+    <div class="rw-hero__grid">
+      <div class="rw-hero__copy">
+        <div class="rw-hero__eyebrow rw-reveal">
+          <span class="rw-label">Drop 001 — Autumn 2026</span>
         </div>
 
-        <div class="slider-controls">
-          <div class="slider-buttons">
-            <button class="slider-btn" type="button" data-slider-prev aria-label="Previous piece"><span aria-hidden="true">←</span></button>
-            <button class="slider-btn" type="button" data-slider-next aria-label="Next piece"><span aria-hidden="true">→</span></button>
-          </div>
-          <ol class="slider-dots" data-slider-dots aria-label="Choose a piece"><li>
-                <button class="slider-dot is-current" type="button" data-slide-to="0" aria-label="Show piece 1" aria-current="true"></button>
-              </li><li>
-                <button class="slider-dot" type="button" data-slide-to="1" aria-label="Show piece 2"></button>
-              </li><li>
-                <button class="slider-dot" type="button" data-slide-to="2" aria-label="Show piece 3"></button>
-              </li></ol>
-          <p class="slider-status" role="status" aria-live="polite" data-slider-status>Piece 1 of 3</p>
-        </div>
-        <div class="slider-rail" aria-hidden="true"><span data-slider-rail></span></div>
+        <h1 id="rw-hero-title-hero" class="rw-display rw-display--xl rw-hero__title rw-reveal" style="--rw-i:1">
+          A weight you<br><em>can feel.</em>
+        </h1><p class="rw-lede rw-hero__lede rw-reveal" style="--rw-i:2">One crewneck, cut once, in three colourways. Heavy loopback cotton, garment-dyed, made to be worn until it shapes itself to you.</p><a class="rw-link rw-reveal" style="--rw-i:3" href="/#piece">See the piece</a></div>
+
+      <figure class="rw-hero__figure rw-reveal" style="--rw-i:1"><img src="assets/rw-hero.webp" alt="Three folded crewnecks stacked in oatmeal, oxide red and black" width="1150" height="1437" loading="eager"><figcaption class="rw-hero__figcaption">Studio 01 — Drop 001</figcaption></figure>
+    </div>
+
+    <div class="rw-hero__meta rw-reveal">
+      <div>
+        <span class="rw-label">Fabric</span>
+        <strong>480gsm loopback</strong>
       </div>
-      <p class="deck-note">Preview layout only — these cards disappear as soon as the collection has products.</p><p class="collection-footnote">Sweaters available soon. Join the list to hear first.</p></section>
+      <div>
+        <span class="rw-label">Colourways</span>
+        <strong>Three, batch-dyed</strong>
+      </div>
+      <div>
+        <span class="rw-label">Release</span>
+        <strong>Spring, first access</strong>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 
-<section class="details-band" id="product-details" aria-labelledby="details-title-details">
-  <div class="details-mark" aria-hidden="true" data-depth data-depth-strength="-46px">S<span>01</span></div>
+<div class="rw-marquee" aria-hidden="true">
+  <div class="rw-marquee__track" style="--rw-dur: 46s"><span>Garment-dyed</span><span>480gsm loopback</span><span>Cut and sewn in small runs</span><span>Three colourways</span><span>Drop 001</span><span>Garment-dyed</span><span>480gsm loopback</span><span>Cut and sewn in small runs</span><span>Three colourways</span><span>Drop 001</span></div>
+</div>
 
-  <div class="details-copy" data-depth data-depth-strength="22px"><p class="eyebrow">The details matter</p><h2 id="details-title-details"><p>Know what<br>you’re choosing.</p></h2><p>Fit notes, fabric and care, available colours and sizes, plus delivery and returns information—clearly set out with each piece.</p></div>
 
-  <div class="details-list" id="approach"><div >
-        <span>01</span>
-        <p>Clear fit and size guidance</p>
-      </div><div >
-        <span>02</span>
-        <p>Honest product photography</p>
-      </div><div >
-        <span>03</span>
-        <p>Shipping and returns, up front</p>
+
+<section class="rw-piece" id="piece" aria-labelledby="rw-piece-title-piece">
+  <div class="rw-wrap">
+    <div class="rw-piece__head">
+      <div class="rw-reveal">
+        <span class="rw-label">The piece</span>
+        <h2 id="rw-piece-title-piece" class="rw-display rw-display--s">Three colourways, one cut</h2>
+      </div><p class="rw-piece__note rw-reveal" style="--rw-i:1">Runs S—XL. Each colour is dyed in its own small batch, so no two are identical.</p></div><ul class="rw-piece__grid"><li class="rw-card rw-reveal" style="--rw-i:0"><div class="rw-card__plate"><img src="assets/rw-card-oatmeal.webp" alt="The Crewneck — Oatmeal" loading="lazy" width="940" height="996">
+    <span class="rw-card__index">01</span><span class="rw-card__flag">Coming soon</span></div><div class="rw-card__body">
+    <span class="rw-card__name">The Crewneck — Oatmeal</span><span class="rw-card__price">$120</span></div>
+
+  <div class="rw-card__foot">
+    <span class="rw-card__swatch"><span class="rw-card__dot" style="background: #cfc6b4"></span>Oatmeal
+    </span>
+    <a class="rw-card__cta" href="/#notify">Notify me</a>
+  </div>
+</li>
+<li class="rw-card rw-reveal" style="--rw-i:1"><div class="rw-card__plate"><img src="assets/rw-card-oxide.webp" alt="The Crewneck — Oxide" loading="lazy" width="940" height="996">
+    <span class="rw-card__index">02</span><span class="rw-card__flag">Coming soon</span></div><div class="rw-card__body">
+    <span class="rw-card__name">The Crewneck — Oxide</span><span class="rw-card__price">$120</span></div>
+
+  <div class="rw-card__foot">
+    <span class="rw-card__swatch"><span class="rw-card__dot" style="background: #9a3b27"></span>Oxide
+    </span>
+    <a class="rw-card__cta" href="/#notify">Notify me</a>
+  </div>
+</li>
+<li class="rw-card rw-reveal" style="--rw-i:2"><div class="rw-card__plate"><img src="assets/rw-card-ink.webp" alt="The Crewneck — Ink" loading="lazy" width="940" height="996">
+    <span class="rw-card__index">03</span><span class="rw-card__flag">Coming soon</span></div><div class="rw-card__body">
+    <span class="rw-card__name">The Crewneck — Ink</span><span class="rw-card__price">$120</span></div>
+
+  <div class="rw-card__foot">
+    <span class="rw-card__swatch"><span class="rw-card__dot" style="background: #17150f"></span>Ink
+    </span>
+    <a class="rw-card__cta" href="/#notify">Notify me</a>
+  </div>
+</li>
+</ul><div class="rw-piece__foot rw-reveal">
+        <span>Shipping to selected cities at launch.</span>
+        <a class="rw-link" href="">Delivery details</a>
       </div></div>
 </section>
 
 
 
-<section class="closing section-wrap" id="closing" aria-labelledby="closing-title-closing"><p class="eyebrow">Studio 01 · Drop 001</p><h2 id="closing-title-closing" data-depth data-depth-strength="24px"><p>Made to feel<br><em>like your own.</em></p></h2><a class="button button-light" href="#notify">
-      Get notified <span aria-hidden="true">↑</span>
-    </a><p class="region-note">Los Angeles, CA · 34.0522° N, 118.2437° W</p></section>
+<section class="rw-material" id="approach" aria-labelledby="rw-material-title-material">
+  <div class="rw-wrap">
+    <div class="rw-material__grid">
+      <figure class="rw-material__figure rw-reveal"><img src="assets/rw-macro.webp" alt="Macro photograph of loopback cotton knit" loading="lazy" width="1100" height="1100"></figure>
 
-
-
-<section class="notify-band" id="notify" aria-labelledby="notify-title-notify">
-  <div class="notify-inner"><p class="eyebrow">First access</p><h2 id="notify-title-notify"><p>Be first to<br><em>the drop.</em></p></h2><p class="notify-body">One email when the crewnecks go live. Nothing else.</p><form method="post" action="#" id="notify-form" class="notify-form">
-      <input type="hidden" name="contact[tags]" value="newsletter, demo-launch"><div class="notify-row">
-          <label class="visually-hidden" for="notify-email-notify">Email address</label>
-          <input
-            id="notify-email-notify"
-            class="notify-input"
-            type="email"
-            name="contact[email]"
-            value=""
-            placeholder="you@email.com"
-            autocomplete="email"
-            autocorrect="off"
-            autocapitalize="off"
-            required
-          >
-          <button class="notify-submit" type="submit">Notify me</button>
-        </div></form><p class="notify-note">No spam, no sharing. Unsubscribe in one click.</p></div>
+      <div class="rw-material__body">
+        <span class="rw-label rw-reveal">The material</span>
+        <h2 id="rw-material-title-material" class="rw-display rw-display--s rw-reveal" style="--rw-i:1">Cotton that keeps its shape</h2><p class="rw-lede rw-reveal" style="--rw-i:2">Loopback cotton, knitted slowly on vintage machinery so the surface stays matte and the inside stays brushed. Garment-dyed after cutting, which is why the colour sits in the fibre rather than on it.</p><div class="rw-spec rw-reveal" style="--rw-i:3"><div class="rw-spec__row" >
+              <span class="rw-spec__key">Fabric</span>
+              <span class="rw-spec__val">100% cotton loopback</span>
+            </div><div class="rw-spec__row" >
+              <span class="rw-spec__key">Weight</span>
+              <span class="rw-spec__val">480 gsm</span>
+            </div><div class="rw-spec__row" >
+              <span class="rw-spec__key">Fit</span>
+              <span class="rw-spec__val">Relaxed, dropped shoulder</span>
+            </div><div class="rw-spec__row" >
+              <span class="rw-spec__key">Finish</span>
+              <span class="rw-spec__val">Garment-dyed, pre-shrunk</span>
+            </div><div class="rw-spec__row" >
+              <span class="rw-spec__key">Made</span>
+              <span class="rw-spec__val">Small runs, numbered</span>
+            </div></div><p class="rw-statement__note rw-reveal">Wash cold, inside out, dry flat. It will soften every time.</p></div>
+    </div>
+  </div>
 </section>
 
 
 
-<div class="ticker" style="--ticker-duration: 28s">
-  <div class="ticker__viewport" aria-hidden="true">
-  <div class="ticker-track" data-ticker-track><div class="ticker-run"><span class="ticker-item">Coming soon</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Sweaters available soon</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Studio 01</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Selected cities only</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Drop 001</span>
-          <span class="ticker-dot">·</span></div><div class="ticker-run"><span class="ticker-item">Coming soon</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Sweaters available soon</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Studio 01</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Selected cities only</span>
-          <span class="ticker-dot">·</span><span class="ticker-item">Drop 001</span>
-          <span class="ticker-dot">·</span></div></div>
-  </div>
-</div>
-<p class="visually-hidden">Coming soon · Sweaters available soon · Studio 01 · Selected cities only · Drop 001</p>
-
-
-
-<div
-  class="alley alley--photo"
-  id="alley"
-  data-alley
-  style="--hotspot-x: 57%; --hotspot-y: 53%; --hotspot-w: 13%; --hotspot-mx: 29%; --hotspot-my: 58%; --hotspot-mw: 21%"
->
-  <div class="alley-plate" data-alley-plate><picture>
-      <source media="(max-width: 899px)" srcset="assets/alley-portrait.webp" width="910" height="1820">
-      <img class="alley-photo" src="assets/alley-hero.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="alley-fx" aria-hidden="true">
-      <span class="fx fx-neon" data-fx-role="neon"></span>
-      <span class="fx fx-brick" data-fx-role="brick"></span>
-      <span class="fx fx-sheen"></span>
+<section class="rw-lookbook" aria-labelledby="rw-lookbook-title-lookbook">
+  <div class="rw-lookbook__bleed rw-reveal"><img src="assets/rw-rail.webp" alt="Three crewnecks hanging on a steel rail against a plaster wall" loading="lazy" width="2000" height="875"><div class="rw-lookbook__caption">
+      <div>
+        <span class="rw-label" style="color: rgba(242,238,229,.8)">Lookbook — 001</span>
+        <p>Oatmeal, oxide, ink.</p>
+      </div>
+      <span class="rw-label" style="color: rgba(242,238,229,.8)">Studio, natural light</span>
     </div>
-
-    <span class="alley-shade" aria-hidden="true"></span></div><div class="alley-dust" data-alley-dust aria-hidden="true"></div><div class="alley-hud">
-    <div class="alley-topbar">
-      <span class="alley-mark">STUDIO<span>01</span></span>
-      <span class="alley-drop">Drop 001 · Studio 01</span>
-    </div>
-    <div class="alley-editorial"><p class="alley-stamp"><span class="alley-stamp-dot"></span>Los Angeles, CA · 34.0522° N</p><div class="alley-stencil">
-        <span>The store isn't on the map.</span>
-        <span>That's the point.</span>
-      </div><p class="alley-hint">One brick doesn't belong. Push it.</p></div>
-  </div><div class="alley-portal alley-portal--photo">
-    <button
-      class="alley-tag alley-hotspot"
-      type="button"
-      data-alley-enter
-      aria-label="Open the door"
-    ><span class="visually-hidden">Open the door</span></button>
   </div>
 
-  <div class="alley-door" aria-hidden="true"></div>
-</div>
+  <div class="rw-wrap">
+    <div class="rw-lookbook__split">
+      <figure class="rw-reveal"><img src="assets/rw-figure.webp" alt="Person seen from behind wearing the oatmeal crewneck" loading="lazy" width="1100" height="1466"></figure>
+      <div class="rw-reveal" style="--rw-i:1">
+        <span class="rw-label">Worn in</span>
+        <h2 id="rw-lookbook-title-lookbook" class="rw-quote" style="margin-top: 16px">It should look better in year three than on day one.</h2><p class="rw-lede">Oversized through the body and shoulder, so it hangs rather than clings. Ribbed cuffs hold, the collar recovers, and the colour settles instead of fading.</p></div>
+    </div>
+  </div>
+</section>
 
-<div class="alley-flash" data-alley-flash aria-hidden="true"></div>
+
+
+<section class="rw-statement" id="notify" aria-labelledby="rw-statement-title-statement">
+  <div class="rw-wrap">
+    <div class="rw-statement__inner">
+      <span class="rw-label rw-reveal">Drop 001</span>
+      <h2 id="rw-statement-title-statement" class="rw-display rw-reveal" style="--rw-i:1">
+        First access opens<br><em>quietly.</em>
+      </h2><p class="rw-lede rw-reveal" style="--rw-i:2; margin-inline:auto">One email when the crewnecks go live</p><form method="post" action="#" id="rw-signup" class="rw-signup">
+        <input type="hidden" name="contact[tags]" value="newsletter, demo-launch"><div class="rw-form">
+            <label class="visually-hidden" for="rw-email-statement">Email address</label>
+            <input id="rw-email-statement" type="email" name="contact[email]" value="" placeholder="Your email" autocomplete="email" required>
+            <button type="submit">Join</button>
+          </div></form><p class="rw-statement__note">No spam. One email per drop. Unsubscribe in one click.</p></div>
+  </div>
+</section>
 
 
 
@@ -362,23 +337,6 @@
 
 
 
-
-    <div class="wclock" data-wclock>
-  <span class="wclock__cell">
-    <span class="wclock__city">LA</span>
-    <time class="wclock__time" data-tz="America/Los_Angeles">--:--:--</time>
-  </span>
-  <span class="wclock__sep" aria-hidden="true">/</span>
-  <span class="wclock__cell">
-    <span class="wclock__city">Rio</span>
-    <time class="wclock__time" data-tz="America/Sao_Paulo">--:--:--</time>
-  </span>
-  <span class="wclock__sep" aria-hidden="true">/</span>
-  <span class="wclock__cell">
-    <span class="wclock__city">Ams</span>
-    <time class="wclock__time" data-tz="Europe/Amsterdam">--:--:--</time>
-  </span>
-</div>
 
   </body>
 </html>
