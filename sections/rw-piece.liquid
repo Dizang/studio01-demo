@@ -1,0 +1,109 @@
+<section class="rw-piece" id="piece" aria-labelledby="rw-piece-title-{{ section.id }}">
+  <div class="rw-wrap">
+    <div class="rw-piece__head">
+      <div class="rw-reveal">
+        <span class="rw-label">{{ section.settings.eyebrow }}</span>
+        <h2 id="rw-piece-title-{{ section.id }}" class="rw-display rw-display--s">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.note != blank -%}
+        <p class="rw-piece__note rw-reveal" style="--rw-i:1">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- assign col = collections[section.settings.collection] -%}
+    <ul class="rw-piece__grid">
+      {%- if col.products.size > 0 -%}
+        {%- for product in col.products limit: section.settings.limit -%}
+          {%- capture image_html -%}
+            {%- if product.featured_image -%}
+              {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: product.title }}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- assign idx_label = forloop.index | prepend: '0' -%}
+          {%- assign price_txt = product.price | money -%}
+          {%- assign colour_txt = product.metafields.custom.colour.value | default: product.type -%}
+          {%- render 'rw-card',
+            index: forloop.index0,
+            index_label: idx_label,
+            name: product.title,
+            price: price_txt,
+            colour_name: colour_txt,
+            colour_hex: '',
+            flag: section.settings.product_flag,
+            href: product.url,
+            image_html: image_html,
+            cta_label: section.settings.cta_label,
+            cta_link: product.url -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          {%- capture image_html -%}
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.name }}
+            {%- elsif block.settings.image_asset != blank -%}
+              <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.name | escape }}" loading="lazy" width="940" height="996">
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- assign idx_label = forloop.index | prepend: '0' -%}
+          {%- render 'rw-card',
+            index: forloop.index0,
+            index_label: idx_label,
+            name: block.settings.name,
+            price: block.settings.price,
+            colour_name: block.settings.colour_name,
+            colour_hex: block.settings.colour_hex,
+            flag: block.settings.flag,
+            href: section.settings.card_link,
+            image_html: image_html,
+            cta_label: section.settings.cta_label,
+            cta_link: section.settings.cta_link -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if section.settings.footnote != blank -%}
+      <div class="rw-piece__foot rw-reveal">
+        <span>{{ section.settings.footnote }}</span>
+        <a class="rw-link" href="{{ section.settings.footnote_link }}">{{ section.settings.footnote_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colourway grid",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The piece" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three colourways, one cut" },
+    { "type": "textarea", "id": "note", "label": "Side note", "default": "Runs S—XL. Each colour is dyed in its own small batch, so no two are identical." },
+    { "type": "collection", "id": "collection", "label": "Collection (used when it has products)" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 3, "max": 12, "step": 1, "default": 6 },
+    { "type": "text", "id": "product_flag", "label": "Corner flag on real products" },
+    { "type": "text", "id": "card_link", "label": "Card link for theme colourways" },
+    { "type": "text", "id": "cta_label", "label": "Card link label", "default": "Notify me" },
+    { "type": "text", "id": "cta_link", "label": "Card link target", "default": "/#notify" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "Shipping to selected cities at launch." },
+    { "type": "text", "id": "footnote_label", "label": "Footnote link label", "default": "Delivery details" },
+    { "type": "text", "id": "footnote_link", "label": "Footnote link" }
+  ],
+  "blocks": [
+    {
+      "type": "colourway",
+      "name": "Colourway",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "The Crewneck — Oatmeal" },
+        { "type": "text", "id": "price", "label": "Price", "default": "$120" },
+        { "type": "text", "id": "colour_name", "label": "Colour name", "default": "Oatmeal" },
+        { "type": "color", "id": "colour_hex", "label": "Swatch", "default": "#cfc6b4" },
+        { "type": "text", "id": "flag", "label": "Corner flag", "default": "Coming soon" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Theme asset (used when no image is picked)", "default": "body-purple.jpg" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Colourway grid", "blocks": [{ "type": "colourway" }, { "type": "colourway" }, { "type": "colourway" }] }]
+}
+{% endschema %}

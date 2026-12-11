@@ -1,0 +1,22 @@
+{%- assign items = section.settings.items | split: '|' -%}
+<div class="rw-marquee" aria-hidden="true">
+  <div class="rw-marquee__track" style="--rw-dur: {{ section.settings.speed }}s">
+    {%- for pass in (1..2) -%}
+      {%- for item in items -%}
+        <span>{{ item | strip }}</span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee strip",
+  "tag": "section",
+  "settings": [
+    { "type": "textarea", "id": "items", "label": "Items (separate with |)", "default": "Garment-dyed | 480gsm loopback | Cut and sewn in small runs | Three colourways | Drop 001" },
+    { "type": "range", "id": "speed", "label": "Loop duration", "min": 18, "max": 80, "step": 2, "unit": "s", "default": 46 }
+  ],
+  "presets": [{ "name": "Marquee strip" }]
+}
+{% endschema %}

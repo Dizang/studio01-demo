@@ -1,128 +1,179 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "rw-hero",
       "settings": {
-        "ghost": "STUDIO 01",
-        "eyebrow": "Clothing · Drop 001",
-        "heading": "<p>STUDIO 01.<br><em>Coming soon.</em></p>",
-        "intro": "A heavyweight crewneck in three colourways. The first Studio 01 piece.",
-        "cta_label": "See the colourways",
-        "cta_link": "#collection",
-        "note": "A clothing label. Selected cities only for now.",
-        "image_brief": "Creator wearing a confirmed launch piece in natural light; relaxed, candid framing.",
-        "index_label": "01 — 03",
-        "image_asset": "garment-purple.webp",
-        "image_alt": "Heavyweight crewneck — coming soon"
+        "eyebrow": "Drop 001 — Autumn 2026",
+        "heading": "A weight you",
+        "heading_accent": "can feel.",
+        "lede": "One crewneck, cut once, in three colourways. Heavy loopback cotton, garment-dyed, made to be worn until it shapes itself to you.",
+        "cta_label": "See the piece",
+        "cta_link": "/#piece",
+        "image_asset": "rw-hero.webp",
+        "image_alt": "Three folded crewnecks stacked in oatmeal, oxide red and black",
+        "figcaption": "Studio 01 — Drop 001",
+        "meta_1_label": "Fabric",
+        "meta_1_value": "480gsm loopback",
+        "meta_2_label": "Colourways",
+        "meta_2_value": "Three, batch-dyed",
+        "meta_3_label": "Release",
+        "meta_3_value": "Spring, first access"
       }
     },
-    "deck": {
-      "type": "collection-deck",
+    "marquee": {
+      "type": "rw-marquee",
       "settings": {
-        "eyebrow": "The first piece",
-        "heading": "<p>Three colourways.<br><em>One attitude.</em></p>",
-        "side_note": "Purple, red, black. Selected cities at launch.",
-        "limit": 12,
-        "show_price": true,
-        "show_add_to_cart": true,
-        "footnote": "Sweaters available soon. Join the list to hear first.",
-        "teasers": "body-purple.jpg|The Crewneck — Purple|#7c3aed|#1b0b2a;body-red.jpg|The Crewneck — Red|#c8322a|#2a0a0a;body-black.jpg|The Crewneck — Black|#9a9a9a|#0e0e12",
-        "placeholder_cards": false,
-        "collection": "the-collection"
+        "items": "Garment-dyed | 480gsm loopback | Cut and sewn in small runs | Three colourways | Drop 001",
+        "speed": 46
       }
     },
-    "details": {
-      "type": "details-band",
+    "piece": {
+      "type": "rw-piece",
       "blocks": {
-        "p1": {
-          "type": "point",
+        "c1": {
+          "type": "colourway",
           "settings": {
-            "number": "01",
-            "label": "Clear fit and size guidance"
+            "name": "The Crewneck — Oatmeal",
+            "price": "$120",
+            "colour_name": "Oatmeal",
+            "colour_hex": "#cfc6b4",
+            "flag": "Coming soon",
+            "image_asset": "rw-card-oatmeal.webp"
           }
         },
-        "p2": {
-          "type": "point",
+        "c2": {
+          "type": "colourway",
           "settings": {
-            "number": "02",
-            "label": "Honest product photography"
+            "name": "The Crewneck — Oxide",
+            "price": "$120",
+            "colour_name": "Oxide",
+            "colour_hex": "#9a3b27",
+            "flag": "Coming soon",
+            "image_asset": "rw-card-oxide.webp"
           }
         },
-        "p3": {
-          "type": "point",
+        "c3": {
+          "type": "colourway",
           "settings": {
-            "number": "03",
-            "label": "Shipping and returns, up front"
+            "name": "The Crewneck — Ink",
+            "price": "$120",
+            "colour_name": "Ink",
+            "colour_hex": "#17150f",
+            "flag": "Coming soon",
+            "image_asset": "rw-card-ink.webp"
           }
         }
       },
       "block_order": [
-        "p1",
-        "p2",
-        "p3"
+        "c1",
+        "c2",
+        "c3"
       ],
       "settings": {
-        "eyebrow": "The details matter",
-        "heading": "<p>Know what<br>you’re choosing.</p>",
-        "body": "Fit notes, fabric and care, available colours and sizes, plus delivery and returns information—clearly set out with each piece.",
-        "anchor": "approach"
+        "eyebrow": "The piece",
+        "heading": "Three colourways, one cut",
+        "note": "Runs S—XL. Each colour is dyed in its own small batch, so no two are identical.",
+        "collection": "the-collection",
+        "limit": 6,
+        "product_flag": "",
+        "card_link": "",
+        "cta_label": "Notify me",
+        "cta_link": "/#notify",
+        "footnote": "Shipping to selected cities at launch.",
+        "footnote_label": "Delivery details"
       }
     },
-    "closing": {
-      "type": "closing",
+    "material": {
+      "type": "rw-material",
       "settings": {
-        "eyebrow": "Studio 01 · Drop 001",
-        "heading": "<p>Made to feel<br><em>like your own.</em></p>",
-        "button_label": "Get notified",
-        "button_link": "#notify",
-        "note": "Los Angeles, CA · 34.0522° N, 118.2437° W"
+        "eyebrow": "The material",
+        "heading": "Cotton that keeps its shape",
+        "body": "Loopback cotton, knitted slowly on vintage machinery so the surface stays matte and the inside stays brushed. Garment-dyed after cutting, which is why the colour sits in the fibre rather than on it.",
+        "image_asset": "rw-macro.webp",
+        "image_alt": "Macro photograph of loopback cotton knit",
+        "note": "Wash cold, inside out, dry flat. It will soften every time."
+      },
+      "blocks": {
+        "s1": {
+          "type": "spec",
+          "settings": {
+            "key": "Fabric",
+            "value": "100% cotton loopback"
+          }
+        },
+        "s2": {
+          "type": "spec",
+          "settings": {
+            "key": "Weight",
+            "value": "480 gsm"
+          }
+        },
+        "s3": {
+          "type": "spec",
+          "settings": {
+            "key": "Fit",
+            "value": "Relaxed, dropped shoulder"
+          }
+        },
+        "s4": {
+          "type": "spec",
+          "settings": {
+            "key": "Finish",
+            "value": "Garment-dyed, pre-shrunk"
+          }
+        },
+        "s5": {
+          "type": "spec",
+          "settings": {
+            "key": "Made",
+            "value": "Small runs, numbered"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "lookbook": {
+      "type": "rw-lookbook",
+      "settings": {
+        "bleed_asset": "rw-rail.webp",
+        "bleed_alt": "Three crewnecks hanging on a steel rail against a plaster wall",
+        "caption_label": "Lookbook — 001",
+        "caption_line": "Oatmeal, oxide, ink.",
+        "caption_meta": "Studio, natural light",
+        "split_asset": "rw-figure.webp",
+        "split_alt": "Person seen from behind wearing the oatmeal crewneck",
+        "quote_label": "Worn in",
+        "quote": "It should look better in year three than on day one.",
+        "quote_body": "Oversized through the body and shoulder, so it hangs rather than clings. Ribbed cuffs hold, the collar recovers, and the colour settles instead of fading."
       }
     },
-    "notify": {
-      "type": "notify-band",
+    "statement": {
+      "type": "rw-statement",
       "settings": {
-        "eyebrow": "First access",
-        "heading": "<p>Be first to<br><em>the drop.</em></p>",
-        "body": "One email when the crewnecks go live. Nothing else.",
-        "placeholder": "you@email.com",
-        "button_label": "Notify me",
-        "success_text": "You're on the list. We'll email you the moment it drops.",
-        "note": "No spam, no sharing. Unsubscribe in one click.",
+        "eyebrow": "Drop 001",
+        "heading": "First access opens",
+        "heading_accent": "quietly.",
+        "body": "One email when the crewnecks go live",
+        "placeholder": "Your email",
+        "button_label": "Join",
+        "success_text": "You're on the list.",
+        "note": "No spam. One email per drop. Unsubscribe in one click.",
         "tag": "demo-launch"
-      }
-    },
-    "ticker": {
-      "type": "ticker",
-      "settings": {
-        "items": "Coming soon · Sweaters available soon · Studio 01 · Selected cities only · Drop 001",
-        "speed": 28
-      }
-    },
-    "alley": {
-      "type": "alley",
-      "settings": {
-        "image_asset": "alley-hero.webp",
-        "hotspot_x": 57,
-        "hotspot_y": 53,
-        "hotspot_w": 13,
-        "hotspot_m_x": 29,
-        "hotspot_m_y": 58,
-        "hotspot_m_w": 21,
-        "hint": "One brick doesn't belong. Push it.",
-        "line1": "The store isn't on the map.",
-        "line2": "That's the point.",
-        "stamp": "Los Angeles, CA · 34.0522° N",
-        "cta_aria": "Open the door"
       }
     }
   },
   "order": [
-    "alley",
     "hero",
-    "ticker",
-    "deck",
-    "notify",
-    "details",
-    "closing"
+    "marquee",
+    "piece",
+    "material",
+    "lookbook",
+    "statement"
   ]
 }

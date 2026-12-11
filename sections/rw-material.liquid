@@ -1,0 +1,70 @@
+<section class="rw-material" id="approach" aria-labelledby="rw-material-title-{{ section.id }}">
+  <div class="rw-wrap">
+    <div class="rw-material__grid">
+      <figure class="rw-material__figure rw-reveal">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', alt: section.settings.image_alt }}
+        {%- else -%}
+          <img src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.image_alt | escape }}" loading="lazy" width="1100" height="1100">
+        {%- endif -%}
+      </figure>
+
+      <div class="rw-material__body">
+        <span class="rw-label rw-reveal">{{ section.settings.eyebrow }}</span>
+        <h2 id="rw-material-title-{{ section.id }}" class="rw-display rw-display--s rw-reveal" style="--rw-i:1">{{ section.settings.heading }}</h2>
+        {%- if section.settings.body != blank -%}
+          <p class="rw-lede rw-reveal" style="--rw-i:2">{{ section.settings.body }}</p>
+        {%- endif -%}
+
+        <div class="rw-spec rw-reveal" style="--rw-i:3">
+          {%- for block in section.blocks -%}
+            <div class="rw-spec__row" {{ block.shopify_attributes }}>
+              <span class="rw-spec__key">{{ block.settings.key }}</span>
+              <span class="rw-spec__val">{{ block.settings.value }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.note != blank -%}
+          <p class="rw-statement__note rw-reveal">{{ section.settings.note }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material split",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The material" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cotton that keeps its shape" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Loopback cotton, knitted slowly on vintage machinery so the surface stays matte and the inside stays brushed. Garment-dyed after cutting, which is why the colour sits in the fibre rather than on it." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Theme asset (used when no image is picked)", "default": "rw-macro.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt", "default": "Macro photograph of loopback cotton knit" },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "Wash cold, inside out, dry flat. It will soften every time." }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec row",
+      "settings": [
+        { "type": "text", "id": "key", "label": "Key", "default": "Fabric" },
+        { "type": "text", "id": "value", "label": "Value", "default": "100% cotton loopback" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Material split",
+    "blocks": [
+      { "type": "spec", "settings": { "key": "Fabric", "value": "100% cotton loopback" } },
+      { "type": "spec", "settings": { "key": "Weight", "value": "480 gsm" } },
+      { "type": "spec", "settings": { "key": "Fit", "value": "Relaxed, dropped shoulder" } },
+      { "type": "spec", "settings": { "key": "Finish", "value": "Garment-dyed, pre-shrunk" } },
+      { "type": "spec", "settings": { "key": "Made", "value": "Small runs, numbered" } }
+    ]
+  }]
+}
+{% endschema %}

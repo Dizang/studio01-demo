@@ -1,0 +1,57 @@
+<section class="rw-lookbook" aria-labelledby="rw-lookbook-title-{{ section.id }}">
+  <div class="rw-lookbook__bleed rw-reveal">
+    {%- if section.settings.bleed_image != blank -%}
+      {{ section.settings.bleed_image | image_url: width: 2400 | image_tag: loading: 'lazy', alt: section.settings.bleed_alt }}
+    {%- else -%}
+      <img src="{{ section.settings.bleed_asset | asset_url }}" alt="{{ section.settings.bleed_alt | escape }}" loading="lazy" width="2000" height="875">
+    {%- endif -%}
+    <div class="rw-lookbook__caption">
+      <div>
+        <span class="rw-label" style="color: rgba(242,238,229,.8)">{{ section.settings.caption_label }}</span>
+        <p>{{ section.settings.caption_line }}</p>
+      </div>
+      <span class="rw-label" style="color: rgba(242,238,229,.8)">{{ section.settings.caption_meta }}</span>
+    </div>
+  </div>
+
+  <div class="rw-wrap">
+    <div class="rw-lookbook__split">
+      <figure class="rw-reveal">
+        {%- if section.settings.split_image != blank -%}
+          {{ section.settings.split_image | image_url: width: 1100 | image_tag: loading: 'lazy', alt: section.settings.split_alt }}
+        {%- else -%}
+          <img src="{{ section.settings.split_asset | asset_url }}" alt="{{ section.settings.split_alt | escape }}" loading="lazy" width="1100" height="1466">
+        {%- endif -%}
+      </figure>
+      <div class="rw-reveal" style="--rw-i:1">
+        <span class="rw-label">{{ section.settings.quote_label }}</span>
+        <h2 id="rw-lookbook-title-{{ section.id }}" class="rw-quote" style="margin-top: 16px">{{ section.settings.quote }}</h2>
+        {%- if section.settings.quote_body != blank -%}
+          <p class="rw-lede">{{ section.settings.quote_body }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook band",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "bleed_image", "label": "Full-width image" },
+    { "type": "text", "id": "bleed_asset", "label": "Theme asset (used when no image is picked)", "default": "rw-rail.webp" },
+    { "type": "text", "id": "bleed_alt", "label": "Alt", "default": "Three crewnecks hanging on a steel rail against a plaster wall" },
+    { "type": "text", "id": "caption_label", "label": "Caption label", "default": "Lookbook — 001" },
+    { "type": "text", "id": "caption_line", "label": "Caption line", "default": "Oatmeal, oxide, ink." },
+    { "type": "text", "id": "caption_meta", "label": "Caption meta", "default": "Shot in studio, natural light" },
+    { "type": "image_picker", "id": "split_image", "label": "Portrait image" },
+    { "type": "text", "id": "split_asset", "label": "Theme asset (used when no image is picked)", "default": "rw-figure.webp" },
+    { "type": "text", "id": "split_alt", "label": "Alt", "default": "Person seen from behind wearing the oatmeal crewneck" },
+    { "type": "text", "id": "quote_label", "label": "Quote label", "default": "Worn in" },
+    { "type": "text", "id": "quote", "label": "Quote", "default": "It should look better in year three than on day one." },
+    { "type": "textarea", "id": "quote_body", "label": "Quote body", "default": "Oversized through the body and shoulder, so it hangs rather than clings. Ribbed cuffs hold, collar recovers, colour settles instead of fading." }
+  ],
+  "presets": [{ "name": "Lookbook band" }]
+}
+{% endschema %}

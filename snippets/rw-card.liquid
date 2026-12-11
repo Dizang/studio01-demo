@@ -1,0 +1,29 @@
+{%- comment -%}
+  One colourway card. Called from sections/rw-piece with either a real product
+  or a theme-defined colourway, so the grid behaves the same before and after
+  the catalogue exists.
+{%- endcomment -%}
+<li class="rw-card rw-reveal" style="--rw-i:{{ index }}">
+  {%- if href != blank -%}
+    <a class="rw-card__plate" href="{{ href }}">
+  {%- else -%}
+    <div class="rw-card__plate">
+  {%- endif -%}
+    {{ image_html }}
+    <span class="rw-card__index">{{ index_label }}</span>
+    {%- if flag != blank -%}<span class="rw-card__flag">{{ flag }}</span>{%- endif -%}
+  {%- if href != blank -%}</a>{%- else -%}</div>{%- endif -%}
+
+  <div class="rw-card__body">
+    <span class="rw-card__name">{{ name }}</span>
+    {%- if price != blank -%}<span class="rw-card__price">{{ price }}</span>{%- endif -%}
+  </div>
+
+  <div class="rw-card__foot">
+    <span class="rw-card__swatch">
+      {%- if colour_hex != blank -%}<span class="rw-card__dot" style="background: {{ colour_hex }}"></span>{%- endif -%}
+      {{ colour_name }}
+    </span>
+    <a class="rw-card__cta" href="{{ cta_link }}">{{ cta_label }}</a>
+  </div>
+</li>

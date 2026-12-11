@@ -1,0 +1,49 @@
+<section class="rw-statement" id="notify" aria-labelledby="rw-statement-title-{{ section.id }}">
+  <div class="rw-wrap">
+    <div class="rw-statement__inner">
+      <span class="rw-label rw-reveal">{{ section.settings.eyebrow }}</span>
+      <h2 id="rw-statement-title-{{ section.id }}" class="rw-display rw-reveal" style="--rw-i:1">
+        {{ section.settings.heading }}<br><em>{{ section.settings.heading_accent }}</em>
+      </h2>
+      {%- if section.settings.body != blank -%}
+        <p class="rw-lede rw-reveal" style="--rw-i:2; margin-inline:auto">{{ section.settings.body }}</p>
+      {%- endif -%}
+
+      {%- form 'customer', id: 'rw-signup', class: 'rw-signup' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter{% if section.settings.tag != blank %}, {{ section.settings.tag | escape }}{% endif %}">
+        {%- if form.posted_successfully? -%}
+          <p class="rw-statement__ok" role="status">{{ section.settings.success_text }}</p>
+        {%- else -%}
+          <div class="rw-form">
+            <label class="visually-hidden" for="rw-email-{{ section.id }}">Email address</label>
+            <input id="rw-email-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" placeholder="{{ section.settings.placeholder }}" autocomplete="email" required>
+            <button type="submit">{{ section.settings.button_label }}</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+
+      {%- if section.settings.note != blank -%}
+        <p class="rw-statement__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement signup",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Drop 001" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "First access opens" },
+    { "type": "text", "id": "heading_accent", "label": "Heading (italic line)", "default": "quietly." },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "One email when the crewnecks go live" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Your email" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join" },
+    { "type": "text", "id": "success_text", "label": "Success text", "default": "You're on the list." },
+    { "type": "text", "id": "note", "label": "Note", "default": "No spam. One email per drop. Unsubscribe in one click." },
+    { "type": "text", "id": "tag", "label": "Customer tag" }
+  ],
+  "presets": [{ "name": "Statement signup" }]
+}
+{% endschema %}
