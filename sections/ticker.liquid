@@ -1,0 +1,29 @@
+{%- assign items = section.settings.items | split: '·' -%}
+
+<div class="ticker" style="--ticker-duration: {{ section.settings.speed }}s">
+  <div class="ticker__viewport" aria-hidden="true">
+  <div class="ticker-track" data-ticker-track>
+    {%- for pass in (1..2) -%}
+      <div class="ticker-run">
+        {%- for item in items -%}
+          <span class="ticker-item">{{ item | strip }}</span>
+          <span class="ticker-dot">·</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+    </div>
+  </div>
+</div>
+<p class="visually-hidden">{{ section.settings.items }}</p>
+
+{% schema %}
+{
+  "name": "Ticker",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "items", "label": "Items (separate with ·)", "default": "Coming soon · Sweaters available soon · Studio 01 · Selected cities only · Drop 001" },
+    { "type": "range", "id": "speed", "min": 12, "max": 60, "step": 2, "label": "Seconds per loop", "default": 28 }
+  ],
+  "presets": [{ "name": "Ticker" }]
+}
+{% endschema %}

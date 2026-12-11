@@ -1,0 +1,322 @@
+{%- comment -%}
+  Cart page — the last step before Shopify's checkout.
+
+  The product page posts here, so the bag has to look like the same room: one rule
+  per line item, mono numbers right-aligned, the purple reserved for the one action
+  that matters. Quantity posts with updates[], and checkout is a plain submit on the
+  same form, so the whole path works without JavaScript.
+{%- endcomment -%}
+
+{%- liquid
+  assign item_count = cart.item_count
+-%}
+
+<div class="bag" data-bag>
+  <header class="bag-head">
+    <div>
+      <p class="eyebrow">Bag <span class="eyebrow-rule" aria-hidden="true"></span></p>
+      <h1 class="bag-title">{{ 'cart.title' | t }}</h1>
+    </div>
+    <p class="bag-count">
+      {{ item_count }} {% if item_count == 1 %}item{% else %}items{% endif %}
+    </p>
+  </header>
+
+  {%- if item_count == 0 -%}
+    <div class="bag-empty">
+      <p class="bag-empty__title">The bag is empty.</p>
+      <p class="bag-empty__note">Pieces land in the shop the moment they go live.</p>
+      <a class="button button-light" href="{{ routes.all_products_collection_url }}">
+        Back to the shop <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  {%- else -%}
+    {% form 'cart', cart, class: 'bag-form' %}
+      <ul class="bag-lines">
+        {%- for item in cart.items -%}
+          <li class="bag-line">
+            <a class="bag-thumb" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {%- if item.image -%}
+                {{ item.image
+                   | image_url: width: 240
+                   | image_tag:
+                       loading: 'lazy',
+                       widths: '120, 180, 240',
+                       sizes: '92px',
+                       alt: '' }}
+              {%- else -%}
+                <span class="bag-thumb__slot">PHOTO</span>
+              {%- endif -%}
+            </a>
+
+            <div class="bag-info">
+              <p class="bag-name"><a href="{{ item.url }}">{{ item.product.title }}</a></p>
+              {%- unless item.variant.title contains 'Default' -%}
+                <p class="bag-variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              <p class="bag-unit">{{ item.original_price | money }} each</p>
+              {%- if item.selling_plan_allocation -%}
+                <p class="bag-variant">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+              {%- endif -%}
+              <p class="bag-remove">
+                <a href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              </p>
+            </div>
+
+            <div class="bag-qty">
+              <label class="visually-hidden" for="BagQty-{{ item.key }}">Quantity</label>
+              <input
+                id="BagQty-{{ item.key }}"
+                type="number"
+                name="updates[]"
+                value="{{ item.quantity }}"
+                min="0"
+                step="1"
+                inputmode="numeric"
+              >
+            </div>
+
+            <p class="bag-total">{{ item.final_line_price | money }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="bag-foot">
+        <div class="bag-totals">
+          {%- if cart.total_discount > 0 -%}
+            <p class="bag-discount">
+              Discount −{{ cart.total_discount | money }}
+            </p>
+          {%- endif -%}
+          <p class="bag-subtotal">
+            Subtotal <span>{{ cart.total_price | money }}</span>
+          </p>
+          <p class="bag-note">Taxes and shipping calculated at checkout.</p>
+        </div>
+
+        <div class="bag-actions">
+          <button class="button button-light" type="submit" name="update">
+            {{ 'cart.update' | t }}
+          </button>
+          <button class="button button-dark" type="submit" name="checkout">
+            {{ 'cart.checkout' | t }} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    {% endform %}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}
+
+{% stylesheet %}
+.bag {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 7vw, 72px) clamp(80px, 9vw, 132px);
+}
+.bag-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 16px;
+  padding-bottom: clamp(16px, 2.4vw, 26px);
+  border-bottom: 1px solid var(--ds-border);
+  margin-bottom: clamp(18px, 2.6vw, 34px);
+}
+.bag-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -.015em;
+  line-height: .94;
+  text-transform: uppercase;
+}
+.bag-count {
+  margin: 0 0 .42em;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bag-lines { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ds-border); }
+.bag-line {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(14px, 2vw, 22px) 0;
+  border-bottom: 1px solid var(--ds-border);
+}
+.bag-thumb {
+  display: block;
+  width: 92px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+}
+.bag-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bag-thumb__slot {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  letter-spacing: .22em;
+}
+.bag-info { display: grid; gap: 4px; min-width: 0; }
+.bag-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.bag-name a { color: inherit; text-decoration: none; }
+.bag-name a:hover { color: var(--ds-accent-strong); }
+.bag-variant,
+.bag-unit {
+  margin: 0;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+}
+.bag-remove { margin: 3px 0 0; }
+.bag-remove a {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--ds-border);
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.bag-remove a:hover { border-color: var(--ds-ink); color: var(--ds-ink); }
+
+.bag-qty input {
+  width: 76px;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-ui);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-family: var(--font-mono);
+  font-size: .9rem;
+  text-align: center;
+  appearance: none;
+}
+.bag-qty input:focus-visible { outline: var(--ds-focus-ring); outline-offset: var(--ds-focus-offset); }
+.bag-total {
+  margin: 0;
+  min-width: 6ch;
+  color: var(--ds-ink);
+  font-family: var(--font-mono);
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bag-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(18px, 3vw, 40px);
+  margin-top: clamp(20px, 3vw, 34px);
+}
+.bag-totals { display: grid; gap: 6px; }
+.bag-subtotal {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.bag-subtotal span {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.bag-discount {
+  margin: 0;
+  color: var(--ds-accent-strong);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.bag-note {
+  margin: 0;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .06em;
+}
+.bag-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.bag-actions .button { min-width: 176px; }
+
+.bag-empty {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: clamp(36px, 6vw, 80px) 0;
+  border-top: 1px solid var(--ds-border);
+}
+.bag-empty__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+.bag-empty__note {
+  margin: 0 0 6px;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+}
+
+@media (max-width: 700px) {
+  .bag-line {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "thumb info total"
+      "thumb qty total";
+    align-items: start;
+    row-gap: 10px;
+  }
+  .bag-thumb { grid-area: thumb; width: 76px; }
+  .bag-info { grid-area: info; }
+  .bag-qty { grid-area: qty; }
+  .bag-total { grid-area: total; align-self: center; }
+  .bag-foot { grid-template-columns: minmax(0, 1fr); }
+  .bag-actions { justify-content: stretch; }
+  .bag-actions .button { flex: 1 1 100%; min-width: 0; }
+}
+{% endstylesheet %}

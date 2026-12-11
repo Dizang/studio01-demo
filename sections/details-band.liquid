@@ -1,0 +1,56 @@
+<section class="details-band" id="product-details" aria-labelledby="details-title-{{ section.id }}">
+  <div class="details-mark" aria-hidden="true" data-depth data-depth-strength="-46px">S<span>01</span></div>
+
+  <div class="details-copy" data-depth data-depth-strength="22px">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h2 id="details-title-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- if section.settings.body != blank -%}
+      <p>{{ section.settings.body }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="details-list"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %}>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <span>{{ block.settings.number }}</span>
+        <p>{{ block.settings.label }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Details band",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The details matter" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<p>Know what<br>you’re choosing.</p>" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Fit notes, fabric and care, available colours and sizes, plus delivery and returns information—clearly set out with each piece." },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "approach" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "01" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Clear fit and size guidance" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Details band",
+      "blocks": [
+        { "type": "point", "settings": { "number": "01", "label": "Clear fit and size guidance" } },
+        { "type": "point", "settings": { "number": "02", "label": "Honest product photography" } },
+        { "type": "point", "settings": { "number": "03", "label": "Shipping and returns, up front" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

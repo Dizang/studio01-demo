@@ -1,0 +1,79 @@
+{%- liquid
+  assign ghost = section.settings.ghost | default: 'STUDIO'
+-%}
+
+<section class="hero" id="top" aria-labelledby="hero-title-{{ section.id }}">
+  <p class="hero-ghost" aria-hidden="true" data-depth data-depth-strength="34px">{{ ghost }}</p>
+
+  <div class="hero-copy" data-depth data-depth-strength="30px">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> {{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    <h1 id="hero-title-{{ section.id }}">{{ section.settings.heading }}</h1>
+
+    {%- if section.settings.intro != blank -%}
+      <p class="hero-intro">{{ section.settings.intro }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      <a class="button button-dark" href="{{ section.settings.cta_link | default: '#collection' }}">
+        {{ section.settings.cta_label }} <span aria-hidden="true">↓</span>
+      </a>
+    {%- endif -%}
+
+    {%- if section.settings.note != blank -%}
+      <p class="hero-note">{{ section.settings.note }}</p>
+    {%- endif -%}
+  </div>
+
+  <figure class="hero-photo photo-slot{% if section.settings.image == blank and section.settings.image_asset != blank %} has-teaser{% endif %}" data-tilt data-depth data-depth-strength="-52px">
+    {%- if section.settings.image -%}
+      {{ section.settings.image
+         | image_url: width: 1400
+         | image_tag:
+             loading: 'eager',
+             widths: '480, 720, 960, 1400',
+             sizes: '(min-width: 900px) 42vw, 92vw',
+             alt: section.settings.image.alt | default: section.settings.heading | strip_html }}
+    {%- elsif section.settings.image_asset != blank -%}
+      <img class="teaser-media" src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.image_alt | escape }}" loading="eager" width="940" height="1670">
+    {%- else -%}
+      <div class="photo-slot-mark" aria-hidden="true">S<span>01</span></div>
+      {%- if section.settings.image_brief != blank -%}
+        <figcaption><span class="photo-label">PHOTO</span> {{ section.settings.image_brief }}</figcaption>
+      {%- endif -%}
+    {%- endif -%}
+  </figure>
+
+  {%- if section.settings.stamp != blank -%}
+    <p class="hero-stamp" aria-hidden="true">{{ section.settings.stamp }}</p>
+  {%- endif -%}
+
+  {%- if section.settings.index_label != blank -%}
+    <div class="hero-index" aria-hidden="true">{{ section.settings.index_label }}</div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "ghost", "label": "Background word", "default": "STUDIO" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "California · Clothing" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<p>A little more <em>you.</em></p>" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Clothing for the life you actually live. The first collection is taking shape." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Explore the collection" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "A creator-led point of view. Room for your own." },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "image_asset", "label": "Theme asset filename (used when no image is picked)", "default": "teaser-purple.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Theme asset alt text", "default": "All-over print crewneck — coming soon" },
+    { "type": "text", "id": "image_brief", "label": "Photo brief (shown when no image)", "default": "Creator wearing a confirmed launch piece in natural light; relaxed, candid framing." },
+    { "type": "text", "id": "stamp", "label": "Sticker stamp (leave blank to hide)", "default": "Drop 001 · CA only" },
+    { "type": "text", "id": "index_label", "label": "Index label", "default": "01 — 03" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

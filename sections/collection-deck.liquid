@@ -1,0 +1,146 @@
+{%- liquid
+  assign deck_collection = section.settings.collection
+  if deck_collection == blank
+    assign deck_collection = collections['frontpage']
+  endif
+  if deck_collection == blank or deck_collection.products_count == 0
+    assign fallback_collection = collections.first
+    if fallback_collection.products_count > 0
+      assign deck_collection = fallback_collection
+    endif
+  endif
+  assign product_limit = section.settings.limit | default: 12
+  assign has_products = false
+  if deck_collection != blank and deck_collection.products_count > 0
+    assign has_products = true
+  endif
+-%}
+
+<section class="collection section-wrap" id="collection" aria-labelledby="collection-title-{{ section.id }}">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow | default: 'The collection' }} <span class="eyebrow-rule" aria-hidden="true"></span></p>
+      <h2 id="collection-title-{{ section.id }}">{{ section.settings.heading }}</h2>
+    </div>
+    {%- if section.settings.side_note != blank -%}
+      <p class="section-side-note">{{ section.settings.side_note }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if has_products -%}
+    <div class="slider" data-slider>
+      <div class="slider-viewport" data-slider-viewport role="group" aria-roledescription="carousel" aria-label="{{ section.settings.heading | strip_html | escape }}">
+        <ul class="slider-track" data-slider-track>
+          {%- for product in deck_collection.products limit: product_limit -%}
+            <li class="slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}">
+              {% render 'product-card', product: product, show_price: section.settings.show_price, show_add_to_cart: section.settings.show_add_to_cart %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="slider-controls">
+        <div class="slider-buttons">
+          <button class="slider-btn" type="button" data-slider-prev aria-label="Previous piece"><span aria-hidden="true">←</span></button>
+          <button class="slider-btn" type="button" data-slider-next aria-label="Next piece"><span aria-hidden="true">→</span></button>
+        </div>
+        <ol class="slider-dots" data-slider-dots aria-label="Choose a piece">
+          {%- for product in deck_collection.products limit: product_limit -%}
+            <li>
+              <button class="slider-dot{% if forloop.first %} is-current{% endif %}" type="button" data-slide-to="{{ forloop.index0 }}" aria-label="Show {{ product.title | escape }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+            </li>
+          {%- endfor -%}
+        </ol>
+        <p class="slider-status" role="status" aria-live="polite" data-slider-status>Piece 1 of {{ deck_collection.products_count | default: product_limit }}</p>
+      </div>
+      <div class="slider-rail" aria-hidden="true"><span data-slider-rail></span></div>
+    </div>
+  {%- else -%}
+    {%- if section.settings.placeholder_cards -%}
+      {%- assign teasers = section.settings.teasers | split: ';' -%}
+      {%- assign ph_count = teasers.size -%}
+      {%- if ph_count == 0 -%}{%- assign ph_count = section.settings.placeholder_count -%}{%- endif -%}
+      <div class="slider" data-slider>
+        <div class="slider-viewport" data-slider-viewport role="group" aria-roledescription="carousel" aria-label="Collection preview">
+          <ul class="slider-track" data-slider-track>
+            {%- for entry in teasers -%}
+              {%- assign parts = entry | split: '|' -%}
+              {%- assign ph_asset = parts[0] | strip -%}
+              {%- assign ph_name = parts[1] | strip -%}
+              {%- assign ph_glow = parts[2] | strip -%}
+              {%- assign ph_base = parts[3] | strip -%}
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ ph_count }}">
+                <article class="teaser-card" data-reveal style="--glow: {{ ph_glow }}; --base: {{ ph_base }};">
+                  <p class="teaser-kicker">Coming soon</p>
+                  {%- if ph_asset != blank -%}
+                    <img class="teaser-body" src="{{ ph_asset | asset_url }}" alt="{{ ph_name }} heavyweight crewneck — coming soon" width="940" height="996" loading="eager">
+                  {%- else -%}
+                    <div class="teaser-body teaser-body--empty"><span class="photo-label">PLACEHOLDER</span></div>
+                  {%- endif -%}
+                  <div class="teaser-meta">
+                    <h3>{{ ph_name | default: 'Piece' }}</h3>
+                    <p class="teaser-line">Sweaters available soon</p>
+                    <a class="teaser-cta" href="#notify">Get notified <span aria-hidden="true">→</span></a>
+                  </div>
+                </article>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        <div class="slider-controls">
+          <div class="slider-buttons">
+            <button class="slider-btn" type="button" data-slider-prev aria-label="Previous piece"><span aria-hidden="true">←</span></button>
+            <button class="slider-btn" type="button" data-slider-next aria-label="Next piece"><span aria-hidden="true">→</span></button>
+          </div>
+          <ol class="slider-dots" data-slider-dots aria-label="Choose a piece">
+            {%- for entry in teasers -%}
+              <li>
+                <button class="slider-dot{% if forloop.first %} is-current{% endif %}" type="button" data-slide-to="{{ forloop.index0 }}" aria-label="Show piece {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+              </li>
+            {%- endfor -%}
+          </ol>
+          <p class="slider-status" role="status" aria-live="polite" data-slider-status>Piece 1 of {{ ph_count }}</p>
+        </div>
+        <div class="slider-rail" aria-hidden="true"><span data-slider-rail></span></div>
+      </div>
+      <p class="deck-note">Preview layout only — these cards disappear as soon as the collection has products.</p>
+    {%- else -%}
+      <div class="deck-empty">
+        {%- if deck_collection == blank -%}
+          <p>Choose a collection in the theme editor to populate this deck.</p>
+        {%- else -%}
+          <p>This collection has no products yet. Add products in the Shopify admin and they appear here automatically.</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if section.settings.footnote != blank -%}
+    <p class="collection-footnote">{{ section.settings.footnote }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collection deck",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The collection" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<p>First pieces,<br><em>thoughtfully chosen.</em></p>" },
+    { "type": "text", "id": "side_note", "label": "Side note", "default": "A small beginning, with space to grow." },
+    { "type": "header", "content": "Products" },
+    { "type": "paragraph", "content": "Add products to the selected collection in the Shopify admin and they appear here automatically — no code change. Placeholder cards below only show while the collection is empty." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "min": 3, "max": 24, "step": 1, "label": "Maximum products to show", "default": 12 },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
+    { "type": "checkbox", "id": "show_add_to_cart", "label": "Show add to cart", "default": true },
+    { "type": "checkbox", "id": "placeholder_cards", "label": "Show placeholder cards when the collection is empty", "default": true },
+    { "type": "range", "id": "placeholder_count", "min": 2, "max": 6, "step": 1, "label": "Placeholder cards", "default": 3 },
+    { "type": "paragraph", "content": "Teaser cards — entries separated by ; and each entry is: asset file | name | glow colour | base colour. Copy an entry and change it to add a colourway." },
+    { "type": "textarea", "id": "teasers", "label": "Teaser cards", "default": "body2-purple.jpg|Purple|#4a1585,#2a0b52;body2-red.jpg|Red|#800e10,#3a0a0c;body2-black.jpg|Black|#e8e8e8,#cfcfcf" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "A few good pieces to start. More can follow." }
+  ],
+  "presets": [{ "name": "Collection deck" }]
+}
+{% endschema %}

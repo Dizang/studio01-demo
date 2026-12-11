@@ -1,0 +1,117 @@
+{%- liquid
+  assign has_photo = false
+  if section.settings.image_asset != blank
+    assign has_photo = true
+  endif
+-%}
+
+<div
+  class="alley{% if has_photo %} alley--photo{% endif %}"
+  id="alley"
+  data-alley
+  style="--hotspot-x: {{ section.settings.hotspot_x }}%; --hotspot-y: {{ section.settings.hotspot_y }}%; --hotspot-w: {{ section.settings.hotspot_w }}%; --hotspot-mx: {{ section.settings.hotspot_m_x }}%; --hotspot-my: {{ section.settings.hotspot_m_y }}%; --hotspot-mw: {{ section.settings.hotspot_m_w }}%"
+>
+  <div class="alley-plate" data-alley-plate>
+  {%- if has_photo and section.settings.video_asset != blank -%}
+    <video class="alley-video" data-alley-video autoplay muted loop playsinline preload="metadata"
+      poster="{{ section.settings.image_asset | asset_url }}" aria-hidden="true" tabindex="-1">
+      <source src="{{ section.settings.video_asset | asset_url }}" type="video/webm">
+    </video>
+  {%- endif -%}
+  {%- if has_photo -%}
+    <picture>
+      <source media="(max-width: 899px)" srcset="{{ 'alley-portrait.webp' | asset_url }}" width="910" height="1820">
+      <img class="alley-photo" src="{{ section.settings.image_asset | asset_url }}" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="alley-fx" aria-hidden="true">
+      <span class="fx fx-neon" data-fx-role="neon"></span>
+      <span class="fx fx-brick" data-fx-role="brick"></span>
+      <span class="fx fx-sheen"></span>
+    </div>
+
+    <span class="alley-shade" aria-hidden="true"></span>
+  {%- endif -%}
+  </div>
+
+  {%- if has_photo -%}
+  {%- comment -%} Screen-space so the dust billows while the plate whirls behind it. {%- endcomment -%}
+  <div class="alley-dust" data-alley-dust aria-hidden="true"></div>
+  {%- endif -%}
+
+  {%- if has_photo -%}
+  <div class="alley-hud">
+    <div class="alley-topbar">
+      <span class="alley-mark">STUDIO<span>01</span></span>
+      <span class="alley-drop">Drop 001 · LA</span>
+    </div>
+    <div class="alley-editorial">
+      {%- if section.settings.stamp != blank -%}
+        <p class="alley-stamp"><span class="alley-stamp-dot"></span>{{ section.settings.stamp }}</p>
+      {%- endif -%}
+      <div class="alley-stencil">
+        <span>{{ section.settings.line1 }}</span>
+        <span>{{ section.settings.line2 }}</span>
+      </div>
+      {%- if section.settings.hint != blank -%}
+        <p class="alley-hint">{{ section.settings.hint }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- else -%}
+  <div class="alley-wall" aria-hidden="true">
+    <div class="alley-sign">Studio 01</div>
+    <div class="alley-pool"></div>
+    <div class="alley-fence"></div>
+    <div class="alley-stencil">
+      <span>{{ section.settings.line1 }}</span>
+      <span>{{ section.settings.line2 }}</span>
+    </div>
+    <div class="alley-coords">{{ section.settings.stamp }}</div>
+  </div>
+  {%- endif -%}
+
+  <div class="alley-portal{% if has_photo %} alley-portal--photo{% endif %}">
+    <button
+      class="alley-tag{% if has_photo %} alley-hotspot{% else %} alley-tag--typed{% endif %}"
+      type="button"
+      data-alley-enter
+      aria-label="{{ section.settings.cta_aria | default: 'Open the door' }}"
+    >
+      {%- if has_photo -%}
+        <span class="visually-hidden">{{ section.settings.cta_aria }}</span>
+      {%- else -%}
+        {{ section.settings.tag }}
+      {%- endif -%}
+    </button>
+  </div>
+
+  <div class="alley-door" aria-hidden="true"></div>
+</div>
+
+<div class="alley-flash" data-alley-flash aria-hidden="true"></div>
+
+{% schema %}
+{
+  "name": "Alley",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "Scene" },
+    { "type": "text", "id": "image_asset", "label": "Rendered background (theme asset filename)", "info": "e.g. alley-hero.webp — leave blank to use the CSS alley." },
+    { "type": "range", "id": "hotspot_x", "min": 10, "max": 90, "step": 1, "label": "Brick hotspot — left %", "default": 57 },
+    { "type": "range", "id": "hotspot_y", "min": 15, "max": 90, "step": 1, "label": "Brick hotspot — top %", "default": 53 },
+    { "type": "range", "id": "hotspot_w", "min": 4, "max": 30, "step": 1, "label": "Brick hotspot — width %", "default": 13 },
+    { "type": "range", "id": "hotspot_m_x", "min": 15, "max": 85, "step": 1, "label": "Portrait brick — left %", "default": 29 },
+    { "type": "range", "id": "hotspot_m_y", "min": 20, "max": 90, "step": 1, "label": "Portrait brick — top %", "default": 58 },
+    { "type": "range", "id": "hotspot_m_w", "min": 4, "max": 30, "step": 1, "label": "Portrait brick — width %", "default": 21 },
+    { "type": "text", "id": "video_asset", "label": "Looping video asset (optional)" },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "tag", "label": "Spray tag (CSS scene only)", "default": "S01" },
+    { "type": "text", "id": "line1", "label": "Stencil line 1", "default": "The store isn't on the map." },
+    { "type": "text", "id": "line2", "label": "Stencil line 2", "default": "That's the point." },
+    { "type": "text", "id": "stamp", "label": "Stencil stamp", "default": "Los Angeles, CA · 34.0522° N" },
+    { "type": "text", "id": "hint", "label": "Hint near the brick", "default": "One brick doesn't belong. Push it." },
+    { "type": "text", "id": "cta_aria", "label": "Button label for screen readers", "default": "Open the door" }
+  ],
+  "presets": [{ "name": "Alley" }]
+}
+{% endschema %}

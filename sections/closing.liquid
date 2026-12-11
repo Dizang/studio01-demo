@@ -1,0 +1,32 @@
+<section class="closing section-wrap" id="closing" aria-labelledby="closing-title-{{ section.id }}">
+  {%- if section.settings.eyebrow != blank -%}
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+  {%- endif -%}
+
+  <h2 id="closing-title-{{ section.id }}" data-depth data-depth-strength="24px">{{ section.settings.heading }}</h2>
+
+  {%- if section.settings.button_label != blank -%}
+    <a class="button button-light" href="{{ section.settings.button_link | default: '#collection' }}">
+      {{ section.settings.button_label }} <span aria-hidden="true">↑</span>
+    </a>
+  {%- endif -%}
+
+  {%- if section.settings.note != blank -%}
+    <p class="region-note">{{ section.settings.note }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Closing",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A small beginning" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<p>Made to feel<br><em>like your own.</em></p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Back to the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "note", "label": "Region note", "default": "Launching in California." }
+  ],
+  "presets": [{ "name": "Closing" }]
+}
+{% endschema %}

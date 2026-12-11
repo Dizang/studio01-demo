@@ -1,0 +1,4 @@
+.git
+.hermes-tmp.*
+sections/.hermes-tmp.*
+*.tmp

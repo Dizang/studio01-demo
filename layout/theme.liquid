@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% # Inlined CSS Variables %}
+    {% render 'css-variables' %}
+
+    {% # Load and preload the critical CSS %}
+    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {% # Social, title, etc. %}
+    {% render 'meta-tags' %}
+
+    {{ content_for_header }}
+
+    {% render 'brand-fonts' %}
+    {%- if template.name == 'index' and template.suffix != 'direct' -%}
+    <script>
+      (function () {
+        // The entrance is part of the demo, not a stage trick: it runs on every cold
+        // load and there is no URL that skips it. It used to honour `?open=` and
+        // `#store`, which meant a previewed or shared link dropped a client straight
+        // onto the hero with the door never shown.
+        // `variant=` is a Shopify system param (markets / preview bar) and must not
+        // count as a way through either.
+        document.documentElement.classList.add('alley-locked');
+      })();
+    </script>
+    {%- endif -%}
+
+
+    {{ 'ds.css' | asset_url | stylesheet_tag }}
+    {{ 'app.css' | asset_url | stylesheet_tag }}
+    <style>
+      /* tiled noise beats a full-viewport turbulence filter on paint cost */
+      body::after { background-image: url({{ 'noise.jpg' | asset_url }}); background-size: 128px 128px; }
+    </style>
+
+    <script src="{{ 'app.js' | asset_url }}" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+    {% sections 'header-group' %}
+
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% render 'world-clock' %}
+  </body>
+</html>

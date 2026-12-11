@@ -1,0 +1,109 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "ghost": "STUDIO 01",
+        "eyebrow": "Los Angeles · Clothing",
+        "heading": "<p>STUDIO 01.<br><em>Coming soon.</em></p>",
+        "intro": "A heavyweight crewneck in three colourways. The first Studio 01 piece.",
+        "cta_label": "See the colourways",
+        "cta_link": "#collection",
+        "note": "A Los Angeles label. Selected cities only for now.",
+        "image_brief": "Creator wearing a confirmed launch piece in natural light; relaxed, candid framing.",
+        "index_label": "01 — 03",
+        "image_asset": "garment-purple.webp",
+        "image_alt": "All-over print crewneck — coming soon"
+      }
+    },
+    "deck": {
+      "type": "collection-deck",
+      "settings": {
+        "eyebrow": "The first piece",
+        "heading": "<p>Three colourways.<br><em>One attitude.</em></p>",
+        "side_note": "Purple, red, black. Selected cities at launch.",
+        "limit": 12,
+        "show_price": true,
+        "show_add_to_cart": true,
+        "footnote": "Sweaters available soon. Join the list to hear first.",
+        "teasers": "body-purple.jpg|The Crewneck — Purple|#7c3aed|#1b0b2a;body-red.jpg|The Crewneck — Red|#c8322a|#2a0a0a;body-black.jpg|The Crewneck — Black|#9a9a9a|#0e0e12",
+        "placeholder_cards": true
+      }
+    },
+    "details": {
+      "type": "details-band",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "number": "01",
+            "label": "Clear fit and size guidance"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "number": "02",
+            "label": "Honest product photography"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "number": "03",
+            "label": "Shipping and returns, up front"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "eyebrow": "The details matter",
+        "heading": "<p>Know what<br>you’re choosing.</p>",
+        "body": "Fit notes, fabric and care, available colours and sizes, plus delivery and returns information—clearly set out with each piece.",
+        "anchor": "approach"
+      }
+    },
+    "closing": {
+      "type": "closing",
+      "settings": {
+        "eyebrow": "Studio 01 · Drop 001",
+        "heading": "<p>Made to feel<br><em>like your own.</em></p>",
+        "button_label": "Get notified",
+        "button_link": "#notify",
+        "note": "Los Angeles, CA · 34.0522° N, 118.2437° W"
+      }
+    },
+    "notify": {
+      "type": "notify-band",
+      "settings": {
+        "eyebrow": "First access",
+        "heading": "<p>Be first to<br><em>the drop.</em></p>",
+        "body": "One email when the crewnecks go live. Nothing else.",
+        "placeholder": "you@email.com",
+        "button_label": "Notify me",
+        "success_text": "You're on the list. We'll email you the moment it drops.",
+        "note": "No spam, no sharing. Unsubscribe in one click.",
+        "tag": "demo-launch"
+      }
+    },
+    "ticker": {
+      "type": "ticker",
+      "settings": {
+        "items": "Coming soon · Sweaters available soon · Studio 01 · Selected cities only · Drop 001",
+        "speed": 28
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ticker",
+    "deck",
+    "notify",
+    "details",
+    "closing"
+  ]
+}

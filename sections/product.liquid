@@ -1,0 +1,358 @@
+{%- comment -%}
+  Product page — the middle of the drop-to-checkout path.
+
+  The card in the shop grid opens here, so this page has to hold the same frame:
+  gallery on a dark slab, buy panel in bone type + mono labels + the one purple
+  accent. Desktop pins the buy panel while the shots scroll; mobile stacks it under
+  the lead photo. The form posts to /cart/add and lands on the styled cart page, so
+  the path never falls back to undisguised theme chrome.
+{%- endcomment -%}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign shown_price = variant.price
+  if product.price_varies
+    assign shown_price = product.price_min
+  endif
+-%}
+
+<div class="piece" data-piece>
+  <a class="piece-back" href="{{ routes.all_products_collection_url }}">
+    <span aria-hidden="true">←</span> All pieces
+  </a>
+
+  <div class="piece-gallery">
+    {%- if product.images.size > 0 -%}
+      <div class="piece-shots">
+        {%- for image in product.images -%}
+          {%- assign lead_loading = 'lazy' -%}
+          {%- if forloop.first -%}{%- assign lead_loading = 'eager' -%}{%- endif -%}
+          <figure class="piece-shot{% if forloop.first %} piece-shot--lead{% endif %}">
+            {{ image
+               | image_url: width: 1600
+               | image_tag:
+                   loading: lead_loading,
+                   widths: '480, 720, 960, 1280, 1600',
+                   sizes: '(min-width: 900px) 48vw, 92vw',
+                   alt: image.alt | default: product.title }}
+          </figure>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="piece-shot piece-shot--slot">
+        <span class="piece-slot-label">PHOTO</span>
+        <span class="piece-slot-copy">Add product images in the Shopify admin</span>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="piece-buy">
+    <p class="eyebrow">
+      {{ product.vendor | default: 'The drop' }}
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+    </p>
+
+    <h1 class="piece-title">{{ product.title }}</h1>
+
+    <p class="piece-price">
+      {%- if product.price_varies -%}<em>from</em>{%- endif -%}
+      {{ shown_price | money }}
+      {%- if variant.compare_at_price > variant.price -%}
+        <s>{{ variant.compare_at_price | money }}</s>
+      {%- endif -%}
+    </p>
+
+    {%- if variant.available == false -%}
+      <p class="piece-state">Sold out</p>
+    {%- endif -%}
+
+    {% form 'product', product, class: 'piece-form' %}
+      {%- unless product.has_only_default_variant -%}
+        <div class="piece-field">
+          <label class="piece-label" for="PieceVariant">{{ product.options.first | default: 'Option' }}</label>
+          <div class="piece-control">
+            <select id="PieceVariant" name="id">
+              {%- for option in product.variants -%}
+                <option
+                  value="{{ option.id }}"
+                  {% if option == variant %}selected{% endif %}
+                  {% unless option.available %}disabled{% endunless %}
+                >
+                  {{ option.title }}{% unless option.available %} — sold out{% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+      {%- endunless -%}
+
+      <div class="piece-field piece-field--qty">
+        <label class="piece-label" for="PieceQuantity">Quantity</label>
+        <div class="piece-control piece-control--qty">
+          <input
+            id="PieceQuantity"
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+            step="1"
+            inputmode="numeric"
+          >
+        </div>
+      </div>
+
+      <button
+        class="button piece-add"
+        type="submit"
+        {% unless variant.available %}disabled{% endunless %}
+      >
+        {%- if variant.available -%}
+          Add to bag <span aria-hidden="true">→</span>
+        {%- else -%}
+          Sold out
+        {%- endif -%}
+      </button>
+
+      {{ form | payment_button }}
+    {% endform %}
+
+    <p class="piece-note">Taxes and shipping calculated at checkout.</p>
+
+    {%- if product.description != blank -%}
+      <div class="piece-desc">{{ product.description }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
+
+{% stylesheet %}
+.piece {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(26px, 5vw, 80px);
+  align-items: start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(24px, 4.5vw, 60px) clamp(20px, 7vw, 104px) clamp(72px, 9vw, 132px);
+}
+.piece-back {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.piece-back:hover { color: var(--ds-ink); }
+
+.piece-shots { display: grid; gap: clamp(8px, 1.4vw, 16px); }
+.piece-shot {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+}
+.piece-shot img { display: block; width: 100%; height: auto; }
+.piece-shot--lead img {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+}
+.piece-shot--slot {
+  display: grid;
+  aspect-ratio: 4 / 5;
+  place-content: center;
+  gap: 10px;
+  justify-items: center;
+  padding: 24px;
+  text-align: center;
+}
+.piece-slot-label {
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .28em;
+}
+.piece-slot-copy {
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.piece-buy {
+  position: sticky;
+  top: clamp(16px, 3vw, 40px);
+  display: grid;
+  gap: clamp(12px, 1.5vw, 18px);
+  align-content: start;
+}
+.piece-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: .96;
+  text-transform: uppercase;
+}
+.piece-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.piece-price em {
+  color: var(--ds-ink-muted);
+  font-size: .72em;
+  font-style: normal;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.piece-price s { color: var(--ds-ink-muted); font-size: .82em; }
+.piece-state {
+  margin: 0;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.piece-form { display: grid; gap: 14px; margin-top: 4px; }
+.piece-field { display: grid; gap: 7px; }
+.piece-label {
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.piece-control { position: relative; }
+.piece-control select,
+.piece-control input[type="number"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 44px 0 14px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-ui);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-family: var(--font-mono);
+  font-size: .9rem;
+  letter-spacing: .04em;
+  appearance: none;
+}
+.piece-control select:focus-visible,
+.piece-control input[type="number"]:focus-visible {
+  outline: var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-offset);
+}
+.piece-control::after {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  content: "▾";
+  color: var(--ds-ink-muted);
+  font-size: .8rem;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.piece-control--qty::after { content: none; }
+.piece-field--qty .piece-control { width: 112px; }
+.piece-control input[type="number"] { padding: 0 10px 0 16px; }
+
+.piece-add {
+  width: 100%;
+  min-height: 54px;
+  justify-content: space-between;
+  padding: 0 22px;
+  border: 1px solid var(--ds-accent);
+  background: var(--ds-accent);
+  color: #0b0b0d;
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.piece-add:hover { background: var(--ds-accent-strong); border-color: var(--ds-accent-strong); }
+.piece-add[disabled] {
+  background: transparent;
+  border-color: var(--ds-border);
+  color: var(--ds-ink-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.piece-form shopify-payment-button { display: block; }
+.piece-form .shopify-payment-button__button--unbranded {
+  min-height: 52px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-ui);
+  background: transparent;
+  color: var(--ds-ink);
+  font-family: var(--font-display);
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.piece-form .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  border-color: var(--ds-ink);
+  background: var(--ds-surface);
+}
+
+.piece-note {
+  margin: 0;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .06em;
+  line-height: 1.6;
+}
+.piece-desc {
+  max-width: 54ch;
+  margin-top: 6px;
+  padding-top: clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--ds-border);
+  color: var(--ds-ink-muted);
+  font-size: .96rem;
+  line-height: 1.68;
+}
+.piece-desc p { margin: 0 0 .8em; }
+.piece-desc p:last-child { margin-bottom: 0; }
+.piece-desc img { max-width: 100%; height: auto; }
+.piece-desc a { color: var(--ds-ink); }
+
+@media (max-width: 860px) {
+  .piece { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .piece-buy { position: static; }
+  .piece-add { justify-content: center; gap: 12px; }
+}
+{% endstylesheet %}

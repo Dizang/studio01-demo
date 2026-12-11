@@ -1,0 +1,50 @@
+{%- liquid
+  assign show_price = show_price | default: true, allow_false: true
+  assign show_add = show_add_to_cart | default: true, allow_false: true
+  assign variant = product.selected_or_first_available_variant
+-%}
+
+<article class="product-card" data-reveal>
+  <a class="product-image" href="{{ product.url }}" aria-label="View {{ product.title | escape }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image
+         | image_url: width: 1200
+         | image_tag:
+             loading: 'lazy',
+             widths: '300, 600, 900, 1200',
+             sizes: '(min-width: 900px) 42vw, 84vw',
+             alt: product.featured_image.alt | default: product.title }}
+    {%- else -%}
+      <span class="product-number">{{ forloop.index | default: 1 | prepend: '0' | slice: -2, 2 }}</span>
+      <span class="photo-label">PHOTO</span>
+      <span class="slot-copy">Add a product image<br>in the Shopify admin</span>
+    {%- endif -%}
+    <span class="card-arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <div class="product-meta">
+    <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+
+    {%- if show_price -%}
+      <span class="product-price">
+        {{ product.price | money }}
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+
+    {%- if product.available == false -%}
+      <span class="product-state">Sold out</span>
+    {%- elsif show_add and product.variants.size == 1 and variant -%}
+      <button class="button button-dark card-add" type="button" data-add-to-cart="{{ variant.id }}"{% unless variant.available %} disabled{% endunless %}>
+        {%- if variant.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+      </button>
+    {%- else -%}
+      <a class="product-choice" href="{{ product.url }}">
+        {%- if product.variants.size > 1 -%}Choose options{%- else -%}View piece{%- endif -%}
+        <span aria-hidden="true">→</span>
+      </a>
+    {%- endif -%}
+  </div>
+</article>

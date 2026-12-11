@@ -1,0 +1,63 @@
+<section class="notify-band" id="notify" aria-labelledby="notify-title-{{ section.id }}">
+  <div class="notify-inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    <h2 id="notify-title-{{ section.id }}">{{ section.settings.heading }}</h2>
+
+    {%- if section.settings.body != blank -%}
+      <p class="notify-body">{{ section.settings.body }}</p>
+    {%- endif -%}
+
+    {%- form 'customer', id: 'notify-form', class: 'notify-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter{% if section.settings.tag != blank %}, {{ section.settings.tag | escape }}{% endif %}">
+
+      {%- if form.posted_successfully? -%}
+        <p class="notify-success" role="status">{{ section.settings.success_text }}</p>
+      {%- else -%}
+        <div class="notify-row">
+          <label class="visually-hidden" for="notify-email-{{ section.id }}">Email address</label>
+          <input
+            id="notify-email-{{ section.id }}"
+            class="notify-input"
+            type="email"
+            name="contact[email]"
+            value="{{ form.email }}"
+            placeholder="{{ section.settings.placeholder }}"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="off"
+            required
+          >
+          <button class="notify-submit" type="submit">{{ section.settings.button_label }}</button>
+        </div>
+        {%- if form.errors -%}
+          <p class="notify-error" role="alert">{{ form.errors.messages.email | default: 'That email did not look right — try again.' }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if section.settings.note != blank -%}
+      <p class="notify-note">{{ section.settings.note }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Notify band",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "First access" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "default": "<p>Be first to<br><em>the drop.</em></p>" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "One email when the crewnecks go live. Nothing else." },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "you@email.com" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Notify me" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "You're on the list. We'll email you the moment it drops." },
+    { "type": "text", "id": "note", "label": "Small print", "default": "No spam, no sharing. Unsubscribe in one click." },
+    { "type": "text", "id": "tag", "label": "Customer tag", "default": "demo-launch" }
+  ],
+  "presets": [{ "name": "Notify band" }]
+}
+{% endschema %}

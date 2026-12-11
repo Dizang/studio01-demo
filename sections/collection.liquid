@@ -1,0 +1,78 @@
+{%- comment -%}
+  Shop / collection page — the grid the storefront actually sells from.
+
+  Layout notes (the whole point of this file is symmetry):
+  - Tracks are a FIXED width and the grid is centred, so a short last row sits centred
+    under the rows above instead of hanging off the left edge. Ragged rows are the main
+    reason a grid reads as unbalanced.
+  - Rows are centred flex that fill the content width, so the card block spans exactly the
+    same edges as the header rule and an odd last row centres itself.
+  - Every card is a flex column with the meta pinned to the bottom and the title clamped
+    to two lines, so prices share one baseline across a row.
+{%- endcomment -%}
+
+{%- liquid
+  assign product_count = collection.products_count
+  # Rows should divide the catalogue: four pieces read as 2 + 2, not 3 + 1.
+  assign cols_max = 3
+  if product_count == 1
+    assign cols_max = 1
+  elsif product_count == 2
+    assign cols_max = 2
+  elsif product_count == 4
+    assign cols_max = 2
+  endif
+-%}
+
+<div class="shop" data-shop>
+  <header class="shop-head">
+    <div class="shop-head__text">
+      <p class="eyebrow">{{ collection.title | default: 'The collection' }} <span class="eyebrow-rule" aria-hidden="true"></span></p>
+      <h1 class="shop-title" id="shop-title">{{ collection.title | default: 'Shop' }}</h1>
+    </div>
+    <p class="shop-count">
+      {{ product_count }} {% if product_count == 1 %}piece{% else %}pieces{% endif %}
+    </p>
+  </header>
+
+  {%- if collection.description != blank -%}
+    <div class="shop-intro">{{ collection.description }}</div>
+  {%- endif -%}
+
+  {%- paginate collection.products by 24 -%}
+    {%- if collection.products.size > 0 -%}
+      <ul class="shop-grid shop-grid--cols{{ cols_max }}">
+        {%- for product in collection.products -%}
+          <li class="shop-cell">
+            {% render 'product-card', product: product, show_price: true, show_add_to_cart: true %}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="shop-pager" aria-label="Pagination">
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a class="shop-pager__step" href="{{ part.url }}" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+            {%- else -%}
+              <span class="shop-pager__step is-current" aria-current="page">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <div class="shop-empty">
+        <p>Nothing here yet.</p>
+        <p class="shop-empty__note">Pieces appear the moment they're added in the Shopify admin.</p>
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Shop grid",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

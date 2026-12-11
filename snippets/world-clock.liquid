@@ -1,0 +1,24 @@
+{%- comment -%}
+  Live local time in the three cities this label answers to. Rendered once from the
+  layout so it lands on every page, the alley entrance included.
+
+  Updated by worldClock() in app.js. No aria-live: the numbers tick every second and
+  announcing them would flood a screen reader. The city is a label, the time carries
+  a datetime attribute once JS has run.
+{%- endcomment -%}
+<div class="wclock" data-wclock>
+  <span class="wclock__cell">
+    <span class="wclock__city">LA</span>
+    <time class="wclock__time" data-tz="America/Los_Angeles">--:--:--</time>
+  </span>
+  <span class="wclock__sep" aria-hidden="true">/</span>
+  <span class="wclock__cell">
+    <span class="wclock__city">Rio</span>
+    <time class="wclock__time" data-tz="America/Sao_Paulo">--:--:--</time>
+  </span>
+  <span class="wclock__sep" aria-hidden="true">/</span>
+  <span class="wclock__cell">
+    <span class="wclock__city">Ams</span>
+    <time class="wclock__time" data-tz="Europe/Amsterdam">--:--:--</time>
+  </span>
+</div>

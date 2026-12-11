@@ -1,0 +1,77 @@
+{%- liquid
+  assign menu = section.settings.menu
+-%}
+
+{%- if section.settings.announcement != blank -%}
+  <p class="announcement">{{ section.settings.announcement }}</p>
+{%- endif -%}
+
+<header class="site-header">
+  <a class="wordmark" href="{{ routes.root_url }}">{{ section.settings.wordmark }}<span>{{ section.settings.wordmark_suffix }}</span></a>
+
+  <nav class="main-nav" aria-label="Main">
+    {%- if menu != blank -%}
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%}
+        The first nav item opens the shop page itself. It used to be '#collection', an anchor
+        into the homepage deck, which meant /collections/all had no route to it from anywhere
+        in the theme.
+      {%- endcomment -%}
+      <a href="{{ routes.all_products_collection_url }}">{{ section.settings.nav_label_one }}</a>
+      <a href="#approach">{{ section.settings.nav_label_two }}</a>
+    {%- endif -%}
+  </nav>
+
+  <div class="header-actions">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+
+    {%- if section.settings.show_search -%}
+      <a class="header-icon" href="{{ routes.search_url }}" aria-label="Search">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 13.5 17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    {%- endif -%}
+
+    <a class="bag-pill" href="{{ routes.cart_url }}">
+      <span>{{ section.settings.cart_label }}</span>
+      <span class="bag-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+    </a>
+  </div>
+
+  {%- comment -%}
+    Phones hid .main-nav outright, so Collection and Our approach were unreachable
+    on a phone — the shop page had no route to it at all on mobile.
+  {%- endcomment -%}
+  <nav class="nav-panel" id="site-menu" aria-label="Menu" data-nav-panel hidden>
+    {%- if menu != blank -%}
+      {%- for link in menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">{{ section.settings.nav_label_one }}</a>
+      <a href="#approach">{{ section.settings.nav_label_two }}</a>
+    {%- endif -%}
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Studio header",
+  "class": "studio-header-section",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement", "default": "Coming soon · Sweaters available soon" },
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "STUDIO" },
+    { "type": "text", "id": "wordmark_suffix", "label": "Wordmark suffix", "default": "01" },
+    { "type": "link_list", "id": "menu", "label": "Menu" },
+    { "type": "text", "id": "nav_label_one", "label": "Fallback nav link 1", "default": "Collection" },
+    { "type": "text", "id": "nav_label_two", "label": "Fallback nav link 2", "default": "Our approach" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "text", "id": "cart_label", "label": "Cart label", "default": "Bag" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Brand display face: Barlow Semi Condensed (SIL Open Font License 1.1),
+  self-hosted so the storefront has no third-party font request.
+{%- endcomment -%}
+<style>
+  @font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url({{ 'bsc-600.woff2' | asset_url }}) format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url({{ 'bsc-700.woff2' | asset_url }}) format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url({{ 'bsc-800.woff2' | asset_url }}) format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url({{ 'bsc-700-italic.woff2' | asset_url }}) format('woff2');
+  }
+  @font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-style: italic;
+    font-weight: 800;
+    font-display: swap;
+    src: url({{ 'bsc-800-italic.woff2' | asset_url }}) format('woff2');
+  }
+</style>

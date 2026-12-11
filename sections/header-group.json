@@ -1,0 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "t:general.header",
+  "sections": {
+    "header": {
+      "type": "studio-header",
+      "settings": {
+        "announcement": "LA drop 001 · Sweaters coming soon",
+        "wordmark": "STUDIO",
+        "wordmark_suffix": "01",
+        "nav_label_one": "Collection",
+        "nav_label_two": "Our approach",
+        "show_search": true,
+        "cart_label": "Bag"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ],
+}

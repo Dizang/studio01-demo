@@ -1,0 +1,51 @@
+/* Scroll-led, depth-aware motion: the page moves in layers, the deck moves in 3D.
+   Everything stays visible and readable without JS; reduced motion flattens all of it. */
+
+.scroll-progress { position: fixed; z-index: 20; top: 0; left: 0; width: 100%; height: 3px; overflow: hidden; pointer-events: none; }
+.scroll-progress span { display: block; width: 100%; height: 100%; background: var(--ds-accent); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Enter states are opacity-only so scroll depth keeps ownership of transform. */
+  .hero-copy[data-fx-enter] { animation: hero-arrive 620ms var(--ease-out) both; }
+  .hero-photo { animation: hero-arrive 760ms var(--ease-out) both; animation-delay: 70ms; }
+  .product-card[data-reveal].is-inview { animation: product-reveal 260ms var(--ease-out) both; animation-delay: var(--reveal-delay, 0ms); }
+  @keyframes hero-arrive { from { opacity: .5; } to { opacity: 1; } }
+  @keyframes product-reveal { from { opacity: .7; } to { opacity: 1; } }
+
+  /* Scroll depth: --p runs -1 to 1 as an element crosses the viewport. */
+  [data-depth] { will-change: transform; }
+  [data-depth]:not([data-tilt]):not(.hero-ghost) {
+    transform: translate3d(0, calc(var(--p, 0) * var(--depth-strength, 18px)), 0);
+  }
+  /* The ghost is centred by its box now, so the parallax must not reintroduce a
+     horizontal transform — that is what clipped it on Reduce Motion. */
+  .hero .hero-ghost {
+    transform: translate3d(0, calc(var(--p, 0) * var(--depth-strength, 0px)), 0) skewX(calc(var(--motion, 0) * 1.4deg));
+  }
+  .hero-photo[data-tilt] {
+    transform:
+      perspective(1100px)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      translate3d(0, calc(var(--p, 0) * var(--depth-strength, 0px)), 0);
+    transform-style: preserve-3d;
+  }
+
+  /* Cards recede as they leave the slider's centre line. */
+  .slide { transform: scale(calc(1 - (var(--d, 0) * var(--d, 0)) * .055)); }
+  .slide .product-image { opacity: calc(1 - (var(--d, 0) * var(--d, 0)) * .28); }
+}
+
+.button:active { transform: scale(.985); }
+.product-image:active { transform: scale(.99); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  [data-depth], .hero-photo[data-tilt], .slide { transform: none !important; will-change: auto; }
+  .hero .hero-ghost { transform: none !important; }
+  .slide .product-image { opacity: 1 !important; }
+  .hero-copy[data-fx-enter] { animation: hero-fade 140ms var(--ease-out) both !important; }
+  .hero-photo { animation: none !important; }
+  .product-card[data-reveal] { animation: none !important; }
+  @keyframes hero-fade { from { opacity: .86; } to { opacity: 1; } }
+}

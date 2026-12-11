@@ -1,0 +1,63 @@
+{%- liquid
+  assign policies = shop.policies
+-%}
+
+<footer class="studio-footer">
+  <div class="studio-footer__top">
+    <div class="studio-footer__brand">
+      <a class="wordmark" href="{{ routes.root_url }}">{{ section.settings.wordmark }}</a>
+      {%- if section.settings.tagline != blank -%}
+        <p class="studio-footer__tagline">{{ section.settings.tagline }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.menu != blank -%}
+      <nav class="studio-footer__nav" aria-label="Footer">
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="studio-footer__legal">
+      <p class="studio-footer__label">Legal</p>
+      <ul>
+        <li><a href="{{ policies.refund_policy.url | default: '/policies/refund-policy' }}">Refund policy</a></li>
+        <li><a href="{{ policies.shipping_policy.url | default: '/policies/shipping-policy' }}">Shipping policy</a></li>
+        <li><a href="{{ policies.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy policy</a></li>
+        <li><a href="{{ policies.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms of service</a></li>
+        <li><a href="{{ policies.contact_information.url | default: '/policies/contact-information' }}">Contact</a></li>
+        {%- if section.settings.contact_email != blank -%}
+          <li><a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+
+  <div class="studio-footer__base">
+    <div class="studio-footer__identity">
+      {%- if section.settings.address != blank -%}
+        <address>{{ section.settings.address | newline_to_br }}</address>
+      {%- else -%}
+        <address class="studio-footer__identity-empty">{{ shop.name }}{% if section.settings.address_placeholder != blank %} · {{ section.settings.address_placeholder }}{% endif %}</address>
+      {%- endif -%}
+    </div>
+    <p class="studio-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}{% if section.settings.show_ca_note %} · Shipping to Selected cities only{% endif %}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Studio footer",
+  "tag": "footer",
+  "settings": [
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "STUDIO 01" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Los Angeles. Selected cities only for now." },
+    { "type": "link_list", "id": "menu", "label": "Footer menu" },
+    { "type": "text", "id": "contact_email", "label": "Support email (leave blank to hide)", "info": "Do not use a personal address here." },
+    { "type": "checkbox", "id": "show_ca_note", "label": "Show California-only note", "default": true },
+    { "type": "textarea", "id": "address", "label": "Business address (leave blank until confirmed)", "info": "California requires the complete physical street address before accepting payment." },
+    { "type": "text", "id": "address_placeholder", "label": "Placeholder shown while address is blank", "default": "Address published before launch" }
+  ]
+}
+{% endschema %}
