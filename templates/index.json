@@ -4,7 +4,7 @@
       "type": "hero",
       "settings": {
         "ghost": "STUDIO 01",
-        "eyebrow": "Los Angeles · Clothing",
+        "eyebrow": "Clothing · Drop 001",
         "heading": "<p>STUDIO 01.<br><em>Coming soon.</em></p>",
         "intro": "A heavyweight crewneck in three colourways. The first Studio 01 piece.",
         "cta_label": "See the colourways",
@@ -13,7 +13,7 @@
         "image_brief": "Creator wearing a confirmed launch piece in natural light; relaxed, candid framing.",
         "index_label": "01 — 03",
         "image_asset": "garment-purple.webp",
-        "image_alt": "All-over print crewneck — coming soon"
+        "image_alt": "Heavyweight crewneck — coming soon"
       }
     },
     "deck": {
@@ -27,7 +27,8 @@
         "show_add_to_cart": true,
         "footnote": "Sweaters available soon. Join the list to hear first.",
         "teasers": "body-purple.jpg|The Crewneck — Purple|#7c3aed|#1b0b2a;body-red.jpg|The Crewneck — Red|#c8322a|#2a0a0a;body-black.jpg|The Crewneck — Black|#9a9a9a|#0e0e12",
-        "placeholder_cards": true
+        "placeholder_cards": false,
+        "collection": "the-collection"
       }
     },
     "details": {

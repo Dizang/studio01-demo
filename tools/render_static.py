@@ -232,9 +232,13 @@ def main():
         if not path.exists():
             print(f"  !! missing section file {sec['type']}", file=sys.stderr)
             continue
+        settings_for_section = dict(sec.get("settings", {}))
+        # the static page has no store, so the deck must fall back to its teaser cards
+        if sec["type"] == "collection-deck":
+            settings_for_section["placeholder_cards"] = True
         section_obj = {
             "id": key,
-            "settings": sec.get("settings", {}),
+            "settings": settings_for_section,
             "blocks": list(sec.get("blocks", {}).values()),
             "index": len(rendered),
         }
